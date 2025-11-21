@@ -23,7 +23,7 @@ const _Chart: FC<ChartProps> = ({
 }) => {
   const viewBoxSize = size;
   const center = size / 2;
-  const startAngles = [270, 0, 180, 90]; // Corresponding to positions 1, 2, 3, and 4 respectively
+  const startAngles = [270, 330, 30, 90, 150, 210]; // Corresponding to positions 1, 2, 3, 4, 5, 6
 
   // Helper function to convert polar coordinates to cartesian
   const polarToCartesian = (
@@ -41,7 +41,7 @@ const _Chart: FC<ChartProps> = ({
   const describeArc = (radiusPercentage: number, position: number): string => {
     // Define the start and end angles based on the quadrant position
     const startAngle = startAngles[position - 1];
-    const endAngle = startAngle + 90;
+    const endAngle = startAngle + 360 / quadrants.length;
 
     const radius = radiusPercentage * center; // Convert percentage to actual radius
     const start = polarToCartesian(radius, endAngle);
@@ -57,11 +57,38 @@ const _Chart: FC<ChartProps> = ({
   const renderGlow = (position: number, color: string) => {
     const gradientId = `glow-${position}`;
 
-    const cx = position === 1 || position === 3 ? 1 : 0;
-    const cy = position === 1 || position === 2 ? 1 : 0;
+    // Logic for 6 quadrants (3 Left, 3 Right)
+    // Right Side: 1, 2, 3 -> cx=0, x=center
+    // Left Side: 4, 5, 6 -> cx=1, x=0
+    // Top: 1, 6 -> cy=1, y=0
+    // Bottom: 3, 4 -> cy=0, y=center
+    // Middle: 2, 5 -> cy=0.5? No, glow is usually corner based.
+    // The original glow logic assumes 4 quadrants.
+    // For 6 quadrants, maybe we just center the glow on the sector?
+    // Or simplify:
+    // 1 (TR): x=center, y=0, cx=0, cy=1
+    // 2 (R): x=center, y=center, cx=0, cy=0.5 (approx)
+    // Let's try to map based on angle.
+    // Actually, let's stick to a simple corner glow for now or disable it if complex.
+    // Original:
+    // cx = position === 1 || position === 3 ? 1 : 0;
+    // cy = position === 1 || position === 2 ? 1 : 0;
 
-    const x = position === 1 || position === 3 ? 0 : center;
-    const y = position === 1 || position === 2 ? 0 : center;
+    // Let's just use the quadrant center.
+    // 1: TR, 2: R, 3: BR, 4: BL, 5: L, 6: TL
+
+    const isRight = [1, 2, 3].includes(position);
+    const isLeft = [4, 5, 6].includes(position);
+    const isTop = [1, 6].includes(position);
+    const isBottom = [3, 4].includes(position);
+
+    const cx = isLeft ? 1 : 0;
+    const cy = isTop ? 1 : 0;
+    const x = isLeft ? 0 : center;
+    const y = isTop ? 0 : center;
+
+    // This is a simplification. For 6 quadrants, the "corner" logic is trickier.
+    // But let's try to match the general direction.
     return (
       <>
         <defs>

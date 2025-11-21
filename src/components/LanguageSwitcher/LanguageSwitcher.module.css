@@ -1,0 +1,27 @@
+.switcher {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.button {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 5px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.button:hover,
+.button.active {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.divider {
+  margin: 0 5px;
+  opacity: 0.3;
+}

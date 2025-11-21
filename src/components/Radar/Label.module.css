@@ -24,14 +24,54 @@
   font-size: 14px;
 }
 
-.position-2,
-.position-4 {
-  left: auto;
+/* Position 1: Top Right */
+.position-1 {
+  top: 0;
   right: 0;
+  left: auto;
+  text-align: right;
 }
 
-.position-3,
-.position-4 {
-  top: auto;
+/* Position 2: Middle Right */
+.position-2 {
+  top: 50%;
+  right: 0;
+  left: auto;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+/* Position 3: Bottom Right */
+.position-3 {
   bottom: 0;
+  right: 0;
+  left: auto;
+  top: auto;
+  text-align: right;
+}
+
+/* Position 4: Bottom Left */
+.position-4 {
+  bottom: 0;
+  left: 0;
+  right: auto;
+  top: auto;
+  text-align: left;
+}
+
+/* Position 5: Middle Left */
+.position-5 {
+  top: 50%;
+  left: 0;
+  right: auto;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+/* Position 6: Top Left */
+.position-6 {
+  top: 0;
+  left: 0;
+  right: auto;
+  text-align: left;
 }

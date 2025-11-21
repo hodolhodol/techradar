@@ -4,6 +4,7 @@ import { CSSProperties, useMemo } from "react";
 import styles from "./Label.module.css";
 
 import { QuadrantLink } from "@/components/QuadrantLink/QuadrantLink";
+import { useTranslation } from "@/context/LanguageContext";
 import { getLabel } from "@/lib/data";
 import { Quadrant } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ interface LabelProps {
 }
 
 export function Label({ quadrant }: LabelProps) {
+  const { t } = useTranslation();
   const style = useMemo(
     () => ({ "--quadrant-color": quadrant.color }) as CSSProperties,
     [quadrant.color],
@@ -25,7 +27,7 @@ export function Label({ quadrant }: LabelProps) {
     >
       <div className={styles.header}>
         <span>
-          {getLabel("quadrant")} {quadrant.position}
+          {t("quadrant")} {quadrant.position}
         </span>
         <QuadrantLink quadrant={quadrant} />
       </div>

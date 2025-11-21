@@ -3,6 +3,7 @@ import { ChangeEvent, useEffect, useState } from "react";
 import Search from "../Icons/Search";
 import styles from "./QueryFilter.module.css";
 
+import { useTranslation } from "@/context/LanguageContext";
 import { getLabel } from "@/lib/data";
 
 interface QueryFilterProps {
@@ -11,6 +12,7 @@ interface QueryFilterProps {
 }
 
 export function QueryFilter({ value, onChange }: QueryFilterProps) {
+  const { t } = useTranslation();
   const [val, setVal] = useState(value);
   const _onChange = (e: ChangeEvent<HTMLInputElement>) => {
     setVal(e.target.value);
@@ -27,7 +29,7 @@ export function QueryFilter({ value, onChange }: QueryFilterProps) {
         className={styles.input}
         id="search"
         type="search"
-        placeholder={getLabel("searchPlaceholder")}
+        placeholder={t("searchPlaceholder")}
         value={val}
         onChange={_onChange}
       />

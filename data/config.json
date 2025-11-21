@@ -1,3 +1,177 @@
 {
-  "basePath": "/techradar"
+  "basePath": "/techradar",
+  "baseUrl": "",
+  "editUrl": "https://github.dev/AOEpeople/techradar/blob/main/radar/{release}/{id}.md",
+  "logoFile": "logo.svg",
+  "jsFile": "",
+  "toggles": {
+    "showSearch": true,
+    "showChart": true,
+    "showTagFilter": true,
+    "showQuadrantList": true,
+    "showEmptyRings": false
+  },
+  "sections": ["radar", "tags", "list"],
+  "colors": {
+    "foreground": "#e0e1dd",
+    "background": "#0b0d17",
+    "highlight": "#00f5d4",
+    "content": "#1b263b",
+    "text": "#e0e1dd",
+    "link": "#4cc9f0",
+    "border": "rgba(255, 255, 255, 0.2)",
+    "tag": "rgba(255, 255, 255, 0.1)"
+  },
+  "quadrants": [
+    {
+      "id": "languages-and-frameworks",
+      "title": "Languages & Frameworks",
+      "description": "A selection of programming languages, alongside essential frameworks for building a variety of custom software.",
+      "color": "#4cc9f0"
+    },
+    {
+      "id": "methods-and-patterns",
+      "title": "Methods & Patterns",
+      "description": "Key software development methods and design patterns, covering everything from continuous integration and testing to architecture.",
+      "color": "#4361ee"
+    },
+    {
+      "id": "platforms-and-operations",
+      "title": "Platforms & Operations",
+      "description": "Technologies and tools for software and infrastructure operations, including platforms and services for managing and scaling applications.",
+      "color": "#3a0ca3"
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "description": "A range of software tools, from simple productivity enhancers to comprehensive project solutions, catering to various project needs.",
+      "color": "#7209b7"
+    },
+    {
+      "id": "ai",
+      "title": "AI",
+      "description": "Artificial Intelligence technologies, models, and tools.",
+      "color": "#f72585"
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud",
+      "description": "Cloud computing platforms, services, and technologies.",
+      "color": "#4895ef"
+    }
+  ],
+  "rings": [
+    {
+      "id": "adopt",
+      "title": "Adopt",
+      "description": "",
+      "color": "#4cc9f0",
+      "radius": 0.5,
+      "strokeWidth": 5
+    },
+    {
+      "id": "trial",
+      "title": "Trial",
+      "description": "",
+      "color": "#4361ee",
+      "radius": 0.69,
+      "strokeWidth": 3
+    },
+    {
+      "id": "assess",
+      "title": "Assess",
+      "description": "",
+      "color": "#3a0ca3",
+      "radius": 0.85,
+      "strokeWidth": 2
+    },
+    {
+      "id": "hold",
+      "title": "Hold",
+      "description": "",
+      "color": "#f72585",
+      "radius": 1,
+      "strokeWidth": 0.75
+    }
+  ],
+  "flags": {
+    "new": {
+      "color": "#00f5d4",
+      "title": "New",
+      "titleShort": "N",
+      "description": "New in this version"
+    },
+    "changed": {
+      "color": "#f72585",
+      "title": "Changed",
+      "titleShort": "C",
+      "description": "Recently changed"
+    },
+    "default": {
+      "description": "Unchanged"
+    }
+  },
+  "chart": {
+    "size": 800,
+    "blipSize": 12
+  },
+  "social": [
+    {
+      "href": "https://twitter.com/aoepeople",
+      "icon": "x"
+    },
+    {
+      "href": "https://www.linkedin.com/company/aoe",
+      "icon": "linkedIn"
+    },
+    {
+      "href": "https://www.xing.com/company/aoe",
+      "icon": "xing"
+    },
+    {
+      "href": "https://github.com/aoepeople",
+      "icon": "github"
+    }
+  ],
+  "imprint": "https://www.aoe.com/en/imprint.html",
+  "translations": {
+    "en": {
+      "title": "Technology Radar",
+      "imprint": "Legal Information",
+      "quadrant": "Quadrant",
+      "quadrantOverview": "Quadrant Overview",
+      "zoomIn": "Zoom in",
+      "filterByTag": "Filter by Tag",
+      "footer": "The technology radar is a project by AOE GmbH. Feel free to build your own radar based on the open source project.",
+      "notUpdated": "This item was not updated in last three versions of the Radar. Should it have appeared in one of the more recent editions, there is a good chance it remains pertinent. However, if the item dates back further, its relevance may have diminished and our current evaluation could vary. Regrettably, our capacity to consistently revisit items from past Radar editions is limited.",
+      "notFound": "404 - Page not found",
+      "pageAbout": "How to use AOE Technology Radar?",
+      "pageOverview": "Technologies Overview",
+      "pageSearch": "Search",
+      "searchPlaceholder": "What are you looking for?",
+      "metaDescription": ""
+    },
+    "ko": {
+      "title": "테크놀로지 레이더",
+      "imprint": "법적 고지",
+      "quadrant": "사분면",
+      "quadrantOverview": "사분면 개요",
+      "zoomIn": "확대",
+      "filterByTag": "태그로 필터링",
+      "footer": "이 테크놀로지 레이더는 AOE GmbH의 프로젝트입니다. 오픈 소스 프로젝트를 기반으로 자신만의 레이더를 만들어보세요.",
+      "notUpdated": "이 항목은 최근 세 번의 레이더 버전에서 업데이트되지 않았습니다. 최신 버전에 포함되었다면 여전히 관련성이 있을 가능성이 높습니다. 그러나 더 오래된 항목이라면 관련성이 줄어들었을 수 있으며 현재 평가는 달라질 수 있습니다. 안타깝게도 과거 레이더 버전의 항목을 지속적으로 재검토할 여력은 제한적입니다.",
+      "notFound": "404 - 페이지를 찾을 수 없습니다",
+      "pageAbout": "AOE 테크놀로지 레이더 사용법",
+      "pageOverview": "기술 개요",
+      "pageSearch": "검색",
+      "searchPlaceholder": "무엇을 찾고 계신가요?",
+      "metaDescription": ""
+    }
+  },
+  "fuzzySearch": {
+    "threshold": 0.4,
+    "distance": 600,
+    "ignoreLocation": false,
+    "includeScore": true
+  }
 }

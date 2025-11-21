@@ -3,7 +3,8 @@ import styles from "./ItemDetail.module.css";
 import { RingBadge } from "@/components/Badge/Badge";
 import { Attention, Edit } from "@/components/Icons";
 import { Tag } from "@/components/Tags/Tags";
-import { getEditUrl, getLabel, getReleases } from "@/lib/data";
+import { useTranslation } from "@/context/LanguageContext";
+import { getEditUrl, getReleases } from "@/lib/data";
 import { Item } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,8 @@ interface ItemProps {
 }
 
 export function ItemDetail({ item }: ItemProps) {
-  const notMaintainedText = getLabel("notUpdated");
+  const { t, language } = useTranslation();
+  const notMaintainedText = t("notUpdated");
   return (
     <>
       <div className={styles.header}>
@@ -38,7 +40,7 @@ export function ItemDetail({ item }: ItemProps) {
           id={item.id}
           release={item.release}
           ring={item.ring}
-          body={item.body}
+          body={language === "ko" && item.body_ko ? item.body_ko : item.body}
         />
         {item.revisions?.map((revision, index) => (
           <Revision key={index} id={item.id} {...revision} />

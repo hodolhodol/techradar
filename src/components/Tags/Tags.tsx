@@ -5,6 +5,7 @@ import styles from "./Tags.module.css";
 
 import IconRemove from "@/components/Icons/Close";
 import IconTag from "@/components/Icons/Tag";
+import { useTranslation } from "@/context/LanguageContext";
 import { getLabel } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -34,8 +35,11 @@ interface TagsProps {
   className?: string;
 }
 
+// ...
+
 export function Tags({ tags, activeTag, className }: TagsProps) {
-  const label = getLabel("filterByTag");
+  const { t } = useTranslation();
+  const label = t("filterByTag");
   return (
     <div className={cn(styles.tags, className)}>
       {!!label && <h3>{label}</h3>}

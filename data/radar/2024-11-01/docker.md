@@ -1,0 +1,8 @@
+---
+title: "Docker"
+ring: adopt
+quadrant: tools
+tags: [containers, devops]
+---
+
+Docker is a set of platform as a service products that use OS-level virtualization to deliver software in packages called containers.

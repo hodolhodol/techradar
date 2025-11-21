@@ -4,6 +4,7 @@ import { FC, ReactNode } from "react";
 import styles from "./Layout.module.css";
 
 import { Footer } from "@/components/Footer/Footer";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
 import { Logo } from "@/components/Logo/Logo";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ export const Layout: FC<LayoutProps> = ({
       <header className={cn(styles.container, styles.header)}>
         <Logo />
         <Navigation />
+        <LanguageSwitcher />
       </header>
       <main className={cn(styles.content)}>{children}</main>
       <footer className={cn(styles.container, styles.footer)}>

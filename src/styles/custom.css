@@ -1,2 +1,12 @@
 /* Use this file to optionally override global css styles and use with caution. */
 /* See README.md for hints and examples: https://github.com/AOEpeople/aoe_technology_radar/ */
+
+body {
+  background: radial-gradient(circle at center, #2d3142 0%, #0b0d17 100%);
+  background-attachment: fixed;
+  color: #e0e1dd;
+}
+
+.radar-quadrant {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}

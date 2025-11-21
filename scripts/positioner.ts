@@ -4,7 +4,8 @@ type Position = [x: number, y: number];
 type RingDimension = [innerRadius: number, outerRadius: number];
 
 // Corresponding to positions 1, 2, 3, and 4 respectively
-const startAngles = [270, 0, 180, 90];
+// Corresponding to positions 1, 2, 3, 4, 5, 6
+const startAngles = [270, 330, 30, 90, 150, 210];
 
 export default class Positioner {
   private readonly centerRadius: number;
@@ -14,9 +15,11 @@ export default class Positioner {
   private positions: Record<string, Position[]> = {};
   private ringDimensions: Record<string, RingDimension> = {};
   private quadrantAngles: Record<string, number> = {};
+  private anglePerQuadrant: number;
 
   constructor(size: number, quadrants: Quadrant[], rings: Ring[]) {
     this.centerRadius = size / 2;
+    this.anglePerQuadrant = 360 / quadrants.length;
 
     quadrants.forEach((quadrant) => {
       this.quadrantAngles[quadrant.id] = startAngles[quadrant.position - 1];
@@ -54,7 +57,7 @@ export default class Positioner {
     const absoluteRadius = innerRadius + radiusFraction * ringWidth;
 
     const startAngle = this.quadrantAngles[quadrantId] + this.paddingAngle;
-    const endAngle = startAngle + 90 - 2 * this.paddingAngle;
+    const endAngle = startAngle + this.anglePerQuadrant - 2 * this.paddingAngle;
     const absoluteAngle = startAngle + (endAngle - startAngle) * angleFraction;
     const angleInRadians = ((absoluteAngle - 90) * Math.PI) / 180;
 

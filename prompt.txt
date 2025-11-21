@@ -1,0 +1,41 @@
+안녕하세요.
+
+나는 2000년부터 2004년까지 IBM Korea에 근무했었고,
+ESPP를 Computershare에 가지고 있었습니다.
+
+이사를 하면서 Comptershare에 주소변경을 하지 않아
+Missing Money로 처리되어 Comptroller로 내 주식이 이관되었습니다.
+
+다시 나의 주식을 Comptershare로 이관하려 합니다.
+Computershare에 내 계좌를 다시 살리거나 새로운 계좌를 만드는 방법을 알려 주시면 고맙겠습니다.
+그 두가지의 장단점도 알려 주시면 고맙겠습니다.
+
+hwiyeon0801*
+sshh337@naver.com
+
+
+> 
+https://github.com/AOEpeople/aoe_technology_radar 를 설치하고 기능을 수정하려 해.
+1. 설치하고
+2. 디자인을 우주공간 느낌 나도록 바꾸고
+3. 4 quadrant를 6 qaudarnt로 수정해 줘.
+    AI와 Cloud를 포함시키고.
+4. data는 완전히 새롭게 만들어줘.
+   일단 테스트를 위해서 10개정도만 만들고,
+    폴더를 24년도꺼와 25년도꺼 2개 정도로만 만들고.
+	
+
+>
+좌상단에 5와 6 등이 겹쳐진것 같지 않니?
+왼쪽에 3개, 오른쪽에 3개 quadrant 보이도록 만들어봐.
+그리고, 데이터도 각 quadrant마다 2~2개씩 나오게 새로 만들고
+
+>
+좋아, 이제 다국어 기능을 넣자. 기술명, quadrant명 등은 영어로 유지하고, 메뉴명과 기술에 대한 설명은 다국어로 처리 해줘.
+기본은 영어로 하고, 한글도 선택할 수 있도록 해줘. 
+data 폴더 하단의 각 md 파일의 설명에서도 다국어를 넣을 수 있도록 고쳐주고.
+만일 특정 언어를 선택했는데, 해당되는 다국어 내용이 없으면 그냥 영어로 보여주면 돼.
+
+> 
+githup에 hodolhodol 밑에 repository 만들어 push 해줘.
+그리고, githup patges로 deploy 해서 다른사람들이 access 할 수 있게 해줘.

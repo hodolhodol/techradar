@@ -4,6 +4,7 @@ import Head from "next/head";
 import Script from "next/script";
 
 import { Layout, type LayoutClass } from "@/components/Layout/Layout";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { getJsUrl } from "@/lib/data";
 import { formatTitle } from "@/lib/format";
 import { assetUrl } from "@/lib/utils";
@@ -28,10 +29,12 @@ export default function App({ Component, pageProps, router }: CustomAppProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href={assetUrl("/favicon.ico")} />
       </Head>
-      <Layout layoutClass={Component.layoutClass}>
-        <Component {...pageProps} />
-        {jsUrl && <Script src={jsUrl} />}
-      </Layout>
+      <LanguageProvider>
+        <Layout layoutClass={Component.layoutClass}>
+          <Component {...pageProps} />
+          {jsUrl && <Script src={jsUrl} />}
+        </Layout>
+      </LanguageProvider>
     </>
   );
 }

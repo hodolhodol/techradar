@@ -60,8 +60,19 @@ function readMarkdownFile(filePath: string) {
 
   try {
     const { data, content } = matter(fileContent);
-    const body = convertToHtml(content);
-    return { id, data, body };
+
+    // Split content by <!-- ko --> delimiter
+    const parts = content.split("<!-- ko -->");
+    let body = convertToHtml(parts[0]);
+    let body_ko = undefined;
+
+    if (parts.length > 1) {
+      // Remove <!-- /ko --> if present (optional closing tag)
+      const koContent = parts[1].replace("<!-- /ko -->", "");
+      body_ko = convertToHtml(koContent);
+    }
+
+    return { id, data, body, body_ko };
   } catch (error) {
     console.error(`Failed parsing ${filePath}: ${error}`);
     process.exit(1);
@@ -81,7 +92,7 @@ async function parseDirectory(dirPath: string): Promise<Item[]> {
         await readDir(fullPath);
       } else if (entry.isFile() && entry.name.endsWith(".md")) {
         const releaseDate = path.basename(path.dirname(fullPath));
-        const { id, data, body } = readMarkdownFile(fullPath);
+        const { id, data, body, body_ko } = readMarkdownFile(fullPath);
 
         if (!items[id]) {
           items[id] = {
@@ -91,6 +102,7 @@ async function parseDirectory(dirPath: string): Promise<Item[]> {
             ring: data.ring,
             quadrant: data.quadrant,
             body,
+            body_ko,
             featured: data.featured !== false,
             flag: Flag.Default,
             tags: data.tags || [],
@@ -100,6 +112,7 @@ async function parseDirectory(dirPath: string): Promise<Item[]> {
         } else {
           items[id].release = releaseDate;
           items[id].body = body || items[id].body;
+          items[id].body_ko = body_ko || items[id].body_ko;
           items[id].title = data.title || items[id].title;
           items[id].ring = data.ring || items[id].ring;
           items[id].quadrant = data.quadrant || items[id].quadrant;
